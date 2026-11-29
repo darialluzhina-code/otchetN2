@@ -375,7 +375,8 @@ thead,.total{background:#eaf1e9;font-weight:700}
       <ol>
         <li><strong>Офлайн-теги</strong> (выше рекламных меток): «Более года», «РЕКОМЕНДАЦИЯ (врач/клиника)», «Вывеска», «Сертификат».</li>
         <li>Источник <code>(direct)</code> → «Прочее».</li>
-        <li><code>yandex-maps</code> / <code>maps</code> и <code>geoadv_direct</code> → «Яндекс Карты (с переходом на сайт)».</li>
+        <li><code>yandex-maps</code> / <code>maps</code>, <code>яндес-карты</code> / <code>яндес-карты</code>, <code>geoadv_direct</code> → «Яндекс Карты (с переходом на сайт)».</li>
+        <li><code>гугл-карты</code> / <code>гугл-карты</code> → Google Карты; <code>2гис</code> / <code>2гис</code> → 2ГИС.</li>
         <li>Остальное — по источнику, медиуму и UTM (Директ, Визитка, ПИН, карты, SEO, агрегаторы, соцсети).</li>
       </ol>
       <p>Незнакомые сочетания не уходят в «Прочее» автоматически — их нужно выбрать вручную.</p>
@@ -455,6 +456,10 @@ if(s==='(direct)')return 31;if([s,u].includes('geoadv_direct'))return 9;
 if(/(?:^|[^a-zа-я0-9])pin(?:$|[^a-zа-я0-9])/i.test(utm))return 6;
 if(s==='yandex'&&m==='cpc')return /я(?:ндекс)?[.\s_-]*визитка/.test(camp)?5:4;
 if(m==='offline'&&/яндекс[. ]?карты/.test(s))return 8;
+{const src=[s,u],med=[m,medium],has=(a,re)=>a.some(x=>re.test(x));
+if(has(src,/янде[кс][-_.\s]?карты|yandex[-_.]?maps/)&&has(med,/янде[кс][-_.\s]?карты|yandex[-_.]?maps|^maps$/))return 9;
+if(has(src,/гугл[-_.\s]?карты|google([-_.]?maps|_maps)/)&&has(med,/гугл[-_.\s]?карты|google([-_.]?maps|_maps)|^maps$/))return 10;
+if(has(src,/^(2гис|2gis)$/)&&has(med,/^(2гис|2gis)$/))return 11;}
 if([s,u].includes('yandex-maps')&&[m,medium].includes('maps'))return 9;if([s,u].includes('yandex')&&[m,medium].includes('maps'))return [r['Куда'],r['Страница звонка / заявки']].some(x=>domains.has(host(x)))?9:0;
 if((m==='offline'&&/карты google|google[ ._-]*(карты|maps)/.test(s))||([s,u].includes('google')&&[m,medium].includes('maps'))||[s,u].includes('google_maps'))return 10;
 if((m==='offline'&&/2гис|2gis/.test(s))||/2gis|2гис/.test(utm))return 11;
