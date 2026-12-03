@@ -376,7 +376,8 @@ thead,.total{background:#eaf1e9;font-weight:700}
         <li><strong>Офлайн-теги вместе с «Первичное обращение»</strong> всегда важнее рекламы: «Более года», «рекомендация/рекомендации», «Вывеска», «Сертификат».</li>
         <li>ChatGPT → «ChatGPT»; <code>doctors_feed</code> → «Яндекс Медицина».</li>
         <li>Источник или тег <code>(direct)</code> → «Прямые заходы».</li>
-        <li><code>yandex-maps</code> / <code>maps</code>, <code>яндес-карты</code>, <code>geoadv_direct</code> → «Яндекс Карты (с переходом на сайт)».</li>
+        <li><code>Я.Визитка</code> / <code>Я.Визитка</code> → «Яндекс.Визитка».</li>
+        <li><code>yandex-maps</code> / <code>maps</code>, <code>Яндекс карты</code> / <code>maps</code>, <code>яндес-карты</code>, <code>geoadv_direct</code> → «Яндекс Карты (с переходом на сайт)».</li>
         <li><code>гугл-карты</code>, <code>googleкарты</code> → Google Карты; <code>2гис</code> → 2ГИС.</li>
         <li>Остальное — по источнику, медиуму и UTM (Директ, Визитка, ПИН, карты, SEO, агрегаторы, соцсети).</li>
       </ol>
@@ -458,10 +459,11 @@ if(t.some(x=>/doctors[_\s-]?feed|яндекс\s*медицина|yandex\s*medici
 if(s==='(direct)'||t.includes('(direct)')||t.includes('direct'))return 24;
 if([s,u].includes('geoadv_direct'))return 9;
 if(/(?:^|[^a-zа-я0-9])pin(?:$|[^a-zа-я0-9])/i.test(utm))return 6;
-if(s==='yandex'&&m==='cpc')return /я(?:ндекс)?[.\s_-]*визитка/.test(camp)?5:4;
+{const src=[s,u],med=[m,medium],has=(a,re)=>a.some(x=>re.test(x)),viz=/я\.?\s*визитка/;
+if(has(src,viz)&&has(med,viz))return 5;
+if(s==='yandex'&&m==='cpc')return viz.test(camp)||has(src,viz)||has(med,viz)?5:4;
 if(m==='offline'&&/яндекс[. ]?карты/.test(s))return 8;
-{const src=[s,u],med=[m,medium],has=(a,re)=>a.some(x=>re.test(x));
-if(has(src,/янде[кс][-_.\s]?карты|yandex[-_.]?maps/)&&has(med,/янде[кс][-_.\s]?карты|yandex[-_.]?maps|^maps$/))return 9;
+if(has(src,/янде(?:кс|с)[-_.\s]*карты|yandex[-_.\s]*maps/)&&has(med,/янде(?:кс|с)[-_.\s]*карты|yandex[-_.\s]*maps|^maps$/))return 9;
 if(has(src,/гугл[-_.\s]?карты|google([-_.]?maps|_maps)|googleкарты/)&&has(med,/гугл[-_.\s]?карты|google([-_.]?maps|_maps)|googleкарты|^maps$/))return 10;
 if(has(src,/^(2гис|2gis)$/)&&has(med,/^(2гис|2gis)$/))return 11;}
 if([s,u].includes('yandex-maps')&&[m,medium].includes('maps'))return 9;if([s,u].includes('yandex')&&[m,medium].includes('maps'))return [r['Куда'],r['Страница звонка / заявки']].some(x=>domains.has(host(x)))?9:0;
